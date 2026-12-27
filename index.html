@@ -2,100 +2,134 @@
 <html lang="bn">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5d52d">
-  <title>BD Club — Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5cf2f">
+  <title>BD Club</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <button class="icon-btn" aria-label="Menu" onclick="toggleMenu()">☰</button>
-      <div class="brand"><span class="brand-mark">BD</span><span>CLUB</span><small>DEMO</small></div>
-      <button class="icon-btn" aria-label="Notifications" onclick="showToast('নতুন কোনো নোটিফিকেশন নেই')">♧</button>
-    </header>
+  <header class="topbar">
+    <button class="back" id="backBtn" aria-label="Back">‹</button>
+    <div class="brand">✦ BD<span>CLUB</span></div>
+    <div class="top-actions"><button title="Download" id="installBtn">⇩</button><button title="Support" data-page="support">☏</button></div>
+  </header>
 
-    <main>
-      <section id="home" class="page active">
-        <div class="hero">
-          <div class="hero-copy"><span class="eyebrow">BD CLUB COMMUNITY</span>
-            <h1>একসাথে শিখি,<br>একসাথে এগিয়ে যাই</h1>
-            <p>কমিউনিটি আপডেট, চ্যালেঞ্জ ও শেখার কার্যক্রম এক জায়গায়।</p>
-            <button class="primary" onclick="navigate('activities')">কার্যক্রম দেখুন</button>
-          </div>
-          <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="star">✦</div><div class="coin">BD</div></div>
-        </div>
+  <main id="app">
+    <section class="page active" id="home">
+      <div class="hero-banner">
+        <div class="hero-copy"><small>WELCOME TO BD CLUB</small><h1>Explore. Learn.<br>Earn points.</h1><p>Discover activities and collect community points.</p></div>
+        <div class="hero-art">★</div>
+      </div>
+      <div class="notice"><span>🔊</span><span id="noticeText">Welcome! Check the latest community updates.</span><button data-page="notices">Details</button></div>
+      <div class="category-strip">
+        <button class="category selected" data-filter="All"><b>✦</b>All</button>
+        <button class="category" data-filter="Puzzle"><b>▦</b>Puzzles</button>
+        <button class="category" data-filter="Learning"><b>◈</b>Learning</button>
+        <button class="category" data-filter="Sports"><b>⚽</b>Sports</button>
+        <button class="category" data-filter="Creative"><b>▣</b>Creative</button>
+        <button class="category" data-filter="Community"><b>◎</b>Community</button>
+      </div>
+      <div class="section-head"><div><span class="trophy">🏆</span><strong>Featured activities</strong><p>Explore today's highlighted activities</p></div><button class="text-btn" data-page="activity">View all</button></div>
+      <div class="cards three" id="featuredCards">
+        <button class="activity-card purple" data-open="Number Puzzle"><span class="tag">PUZZLE</span><span class="card-symbol">▦</span><b>Number Puzzle</b><small>Logic challenge</small></button>
+        <button class="activity-card orange" data-open="Memory Match"><span class="tag">MEMORY</span><span class="card-symbol">◉</span><b>Memory Match</b><small>Train your memory</small></button>
+        <button class="activity-card green" data-open="Daily Quiz"><span class="tag">LEARN</span><span class="card-symbol">?</span><b>Daily Quiz</b><small>Test your knowledge</small></button>
+      </div>
+      <div class="section-head"><div><strong>Explore activities</strong><p>Choose an activity to get started</p></div></div>
+      <div class="list-cards">
+        <button class="wide-card" data-open="Word Challenge"><span class="wide-icon">Aa</span><span><b>Word Challenge</b><small>Build vocabulary with quick challenges</small></span><i>›</i></button>
+        <button class="wide-card" data-open="Daily Check-in"><span class="wide-icon">✓</span><span><b>Daily Check-in</b><small>Keep your learning streak going</small></span><i>›</i></button>
+        <button class="wide-card" data-page="community"><span class="wide-icon">♧</span><span><b>Community Hub</b><small>Updates, events and helpful resources</small></span><i>›</i></button>
+      </div>
+    </section>
 
-        <div class="section-head"><h2>কমিউনিটি বিভাগ</h2><a href="#" onclick="navigate('activities');return false">সব দেখুন</a></div>
-        <div class="category-grid">
-          <button class="category" onclick="navigate('activities')"><span class="cat-icon green">▣</span><b>চ্যালেঞ্জ</b><small>দক্ষতা অনুশীলন</small></button>
-          <button class="category" onclick="navigate('rewards')"><span class="cat-icon orange">✦</span><b>অর্জন</b><small>ব্যাজ ও পয়েন্ট</small></button>
-          <button class="category" onclick="navigate('notices')"><span class="cat-icon blue">▤</span><b>নোটিশ</b><small>সর্বশেষ আপডেট</small></button>
-          <button class="category" onclick="navigate('support')"><span class="cat-icon purple">☏</span><b>সাপোর্ট</b><small>সহায়তা কেন্দ্র</small></button>
-        </div>
+    <section class="page" id="login">
+      <div class="auth-head"><h2>Log in</h2><p>Please sign in to continue to your account.</p></div>
+      <div class="auth-tabs"><button class="chosen">Phone number</button><button>Email</button></div>
+      <label>Phone number</label><div class="phone-row"><span>+880⌄</span><input id="loginPhone" placeholder="Enter phone number" inputmode="numeric"></div>
+      <label>Password</label><input id="loginPass" type="password" placeholder="Password">
+      <div class="between"><label class="check"><input type="checkbox"> Remember password</label><button class="text-btn" data-page="support">Forgot password?</button></div>
+      <button class="primary full" id="loginSubmit">Log in</button>
+      <button class="outline full" data-page="register">Register</button>
+      <p class="hint">This interface stores no real account credentials.</p>
+    </section>
 
-        <div class="section-head"><h2>আজকের ফিচার</h2><span class="pill">DEMO</span></div>
-        <article class="feature-card">
-          <div class="feature-visual">✧</div><div><b>সাপ্তাহিক শেখার চ্যালেঞ্জ</b><p>ছোট ছোট কাজ সম্পন্ন করে নিজের অগ্রগতি দেখুন।</p><button class="text-btn" onclick="navigate('activities')">বিস্তারিত →</button></div>
-        </article>
-        <article class="notice-strip"><span>📢</span><div><b>স্বাগতম BD Club-এ</b><small>এটি একটি নমুনা কমিউনিটি ওয়েব অ্যাপ।</small></div></article>
-      </section>
+    <section class="page" id="register">
+      <div class="auth-head centered"><h2>Register your account</h2><p>Create a local profile to explore the interface.</p></div>
+      <label>Phone number</label><div class="phone-row"><span>+880⌄</span><input id="regPhone" placeholder="Enter phone number" inputmode="numeric"></div>
+      <label>Set password</label><input id="regPass" type="password" placeholder="Set password">
+      <label>Confirm password</label><input id="regConfirm" type="password" placeholder="Confirm password">
+      <label>Invite code</label><input id="inviteInput" placeholder="Optional invite code">
+      <label class="check agreement"><input type="checkbox" id="agree"> I have read and agree to the <a href="#" data-page="privacy">Privacy Notice</a></label>
+      <button class="primary full" id="registerSubmit">Register</button>
+      <button class="outline full" data-page="login">I have an account · Log in</button>
+    </section>
 
-      <section id="activities" class="page">
-        <div class="page-title"><span>কমিউনিটি</span><h1>কার্যক্রম</h1><p>অর্থবিহীন অনুশীলন ও শেখার কাজ।</p></div>
-        <div class="activity-list">
-          <article class="activity"><div class="activity-icon green">✓</div><div><b>প্রোফাইল সম্পূর্ণ করুন</b><p>আপনার পরিচিতি তথ্য যোগ করুন।</p><small>১০ পয়েন্ট · একবারের কাজ</small></div><button onclick="completeTask(this)">শুরু</button></article>
-          <article class="activity"><div class="activity-icon blue">▤</div><div><b>কমিউনিটি গাইড পড়ুন</b><p>নিরাপদে কমিউনিটিতে অংশ নিন।</p><small>৫ পয়েন্ট · একবারের কাজ</small></div><button onclick="completeTask(this)">শুরু</button></article>
-          <article class="activity"><div class="activity-icon orange">✎</div><div><b>একটি মতামত লিখুন</b><p>ওয়েবসাইটের উন্নয়নে মতামত দিন।</p><small>৫ পয়েন্ট · একবারের কাজ</small></div><button onclick="completeTask(this)">শুরু</button></article>
-        </div>
-      </section>
+    <section class="page" id="activity">
+      <div class="summary-yellow"><div class="brand white">✦ BD<span>CLUB</span></div><div class="stats-two"><div><small>Today's points</small><b id="todayPoints">0</b></div><div><small>Total points</small><b id="totalPoints">120</b></div></div><button class="white-pill" data-page="points">Points details</button></div>
+      <div class="quick-grid">
+        <button data-open="Activity Awards"><b>🏅</b>Activity Awards</button><button data-open="Learning Streak"><b>📘</b>Learning Streak</button><button data-open="Community Star"><b>🏆</b>Community Star</button><button data-open="Daily Check-in"><b>📅</b>Daily Check-in</button>
+      </div>
+      <div class="feature-list">
+        <button class="feature-tile" data-open="Daily Check-in"><div class="tile-art pink">✓</div><div><b>Daily Check-in</b><small>Visit daily and keep your streak active.</small></div></button>
+        <button class="feature-tile" data-open="Member Activities"><div class="tile-art yellow">★</div><div><b>Member Activities</b><small>Explore community challenges and events.</small></div></button>
+        <button class="feature-tile" data-open="Content Creator"><div class="tile-art blue">▶</div><div><b>Content Creator</b><small>Share useful educational content.</small></div></button>
+        <button class="feature-tile" data-open="Mystery Gift"><div class="tile-art green">✧</div><div><b>Mystery Gift</b><small>Discover a surprise community badge.</small></div></button>
+      </div>
+    </section>
 
-      <section id="rewards" class="page">
-        <div class="page-title"><span>আপনার অগ্রগতি</span><h1>অর্জন ও পয়েন্ট</h1></div>
-        <div class="points-card"><small>DEMO POINTS</small><strong id="points">20</strong><p>শুধু এই ডেমো অ্যাপের অভ্যন্তরীণ পয়েন্ট; নগদ অর্থ নয়।</p></div>
-        <div class="section-head"><h2>ব্যাজ</h2></div>
-        <div class="badge-grid"><div class="badge-card"><span>🌱</span><b>শুরু</b><small>স্বাগতম!</small></div><div class="badge-card"><span>📘</span><b>শিক্ষার্থী</b><small>গাইড পড়ুন</small></div><div class="badge-card locked"><span>🏅</span><b>অগ্রগামী</b><small>শীঘ্রই</small></div></div>
-      </section>
+    <section class="page" id="promotion">
+      <div class="page-title"><h2>Agency</h2><span class="title-icon">♟</span></div>
+      <div class="agency-hero"><b class="big-number">0</b><span class="pill">Yesterday's community points</span><p>Grow your community by sharing helpful resources.</p><div class="agency-tabs"><span>Direct members</span><span>Team members</span></div></div>
+      <div class="agency-stats"><div><b>0</b><small>Registered members</small><strong>0</strong><small>Active members</small><em>0</em><small>Community points</small></div><div><b>0</b><small>Team registrations</small><strong>0</strong><small>Active team members</small><em>0</em><small>Team points</small></div></div>
+      <button class="primary full invite-btn" id="copyInvite">INVITATION LINK</button>
+      <div class="list-cards agency-list">
+        <button class="wide-card" id="copyCode"><span class="wide-icon">▣</span><span><b>Copy invitation code</b><small>BDCLUB2026</small></span><i>▢</i></button>
+        <button class="wide-card" data-page="subordinates"><span class="wide-icon">▤</span><span><b>Subordinate data</b><small>View community members</small></span><i>›</i></button>
+        <button class="wide-card" data-page="commission"><span class="wide-icon">$</span><span><b>Commission details</b><small>Community activity summary</small></span><i>›</i></button>
+        <button class="wide-card" data-page="rules"><span class="wide-icon">▣</span><span><b>Invitation rules</b><small>How community invites work</small></span><i>›</i></button>
+        <button class="wide-card" data-page="support"><span class="wide-icon">☏</span><span><b>Agent line customer service</b><small>Contact support</small></span><i>›</i></button>
+        <button class="wide-card" data-page="points"><span class="wide-icon">✧</span><span><b>Points ratio</b><small>How points are calculated</small></span><i>›</i></button>
+      </div>
+      <div class="panel"><b>Invitation data</b><div class="stats-two dark"><div><b>0</b><small>This week</small></div><div><b>120</b><small>Total community points</small></div></div></div>
+    </section>
 
-      <section id="notices" class="page">
-        <div class="page-title"><span>আপডেট</span><h1>নোটিশ বোর্ড</h1></div>
-        <article class="notice-card"><small>২৬ ডিসেম্বর ২০২৬</small><h3>BD Club Demo চালু হয়েছে</h3><p>এই নমুনা সংস্করণে কমিউনিটি, কার্যক্রম, অর্জন এবং সাপোর্টের ইন্টারফেস দেখানো হয়েছে।</p></article>
-        <article class="notice-card"><small>কমিউনিটি নির্দেশনা</small><h3>নিরাপদে ব্যবহার করুন</h3><p>ব্যক্তিগত পাসওয়ার্ড বা আর্থিক তথ্য কারও সঙ্গে শেয়ার করবেন না।</p></article>
-      </section>
+    <section class="page" id="account">
+      <div class="profile-head"><div class="avatar">U</div><div><h2 id="profileName">Guest member</h2><small>Member ID: BD-000120</small></div><button class="text-btn" data-page="settings">⚙</button></div>
+      <div class="balance-card"><small>Community points</small><strong id="accountPoints">120</strong><button class="white-pill" data-page="points">View details</button></div>
+      <div class="list-cards">
+        <button class="wide-card" data-page="profile"><span class="wide-icon">♙</span><span><b>Personal information</b><small>Manage your profile</small></span><i>›</i></button>
+        <button class="wide-card" data-page="points"><span class="wide-icon">✧</span><span><b>Points history</b><small>Review earned points</small></span><i>›</i></button>
+        <button class="wide-card" data-page="subordinates"><span class="wide-icon">♧</span><span><b>My community</b><small>Invitation overview</small></span><i>›</i></button>
+        <button class="wide-card" data-page="support"><span class="wide-icon">☏</span><span><b>Customer service</b><small>Get help and support</small></span><i>›</i></button>
+        <button class="wide-card" data-page="settings"><span class="wide-icon">⚙</span><span><b>Settings</b><small>Preferences and privacy</small></span><i>›</i></button>
+        <button class="wide-card" data-page="admin"><span class="wide-icon">▦</span><span><b>Admin overview</b><small>Local interface preview</small></span><i>›</i></button>
+      </div>
+      <button class="outline full" id="logoutBtn">Log out</button>
+    </section>
 
-      <section id="account" class="page">
-        <div class="page-title"><span>আপনার অ্যাকাউন্ট</span><h1>প্রোফাইল</h1></div>
-        <div class="profile-card"><div class="avatar">U</div><div><b id="profileName">Demo User</b><small id="profileEmail">demo@example.com</small></div><span class="pill">DEMO</span></div>
-        <div class="settings-list">
-          <button onclick="openModal('profileModal')">✎ <span>প্রোফাইল সম্পাদনা</span> ›</button>
-          <button onclick="navigate('rewards')">✦ <span>আমার অর্জন</span> ›</button>
-          <button onclick="navigate('notices')">▤ <span>নোটিশ</span> ›</button>
-          <button onclick="navigate('support')">☏ <span>সাপোর্ট</span> ›</button>
-          <button onclick="showToast('এটি একটি ডেমো অ্যাকাউন্ট')">↪ <span>লগ আউট (ডেমো)</span> ›</button>
-        </div>
-      </section>
+    <section class="page subpage" id="support"><div class="page-title"><h2>Customer service</h2></div><div class="panel"><h3>How can we help?</h3><p>Send a message to the community support team.</p><textarea id="supportMessage" placeholder="Write your message"></textarea><button class="primary full" id="sendSupport">Send message</button></div></section>
+    <section class="page subpage" id="notices"><div class="page-title"><h2>Announcements</h2></div><div class="panel"><b>Welcome to BD Club</b><p>Explore new learning activities and community updates.</p><small>Community notice</small></div></section>
+    <section class="page subpage" id="points"><div class="page-title"><h2>Points history</h2></div><div class="balance-card"><small>Available community points</small><strong>120</strong></div><div class="panel"><b>Welcome points</b><span class="right green-text">+120 pts</span><small>Community profile created</small></div></section>
+    <section class="page subpage" id="subordinates"><div class="page-title"><h2>Subordinate data</h2></div><div class="panel empty"><div class="empty-icon">♧</div><b>No members yet</b><p>Invite friends to join community activities.</p></div></section>
+    <section class="page subpage" id="commission"><div class="page-title"><h2>Commission details</h2></div><div class="panel"><b>Community contribution summary</b><p>No activity recorded yet.</p><small>There are no cash commissions or withdrawals.</small></div></section>
+    <section class="page subpage" id="rules"><div class="page-title"><h2>Invitation rules</h2></div><div class="panel"><ol><li>Share your invitation code with friends.</li><li>Be respectful and follow community guidelines.</li><li>Points are non-cash recognition points.</li></ol></div></section>
+    <section class="page subpage" id="profile"><div class="page-title"><h2>Personal information</h2></div><div class="panel"><label>Display name</label><input id="displayName" value="Guest member"><label>Member code</label><input value="BD-000120" disabled><button class="primary full" id="saveProfile">Save changes</button></div></section>
+    <section class="page subpage" id="settings"><div class="page-title"><h2>Settings</h2></div><div class="panel"><p>Language: English / বাংলা</p><p>Notifications: Enabled</p><p>Privacy: Local profile only</p><button class="outline full" data-page="privacy">Privacy notice</button></div></section>
+    <section class="page subpage" id="privacy"><div class="page-title"><h2>Privacy notice</h2></div><div class="panel"><p>This front-end sample keeps profile interactions in this browser only. Do not enter real passwords, payment information or sensitive personal details.</p></div></section>
+    <section class="page subpage" id="community"><div class="page-title"><h2>Community hub</h2></div><div class="panel"><b>Community updates</b><p>Share learning resources, celebrate progress and take part in friendly challenges.</p></div></section>
+    <section class="page subpage" id="admin"><div class="page-title"><h2>Admin overview</h2></div><div class="admin-grid"><div><b>120</b><small>Total points issued</small></div><div><b>1</b><small>Sample profile</small></div><div><b>0</b><small>Support messages</small></div><div><b>0</b><small>Community events</small></div></div><div class="panel"><b>Recent activity</b><p>Welcome profile created · +120 points</p><small>Read-only local overview. No real user or payment administration.</small></div></section>
+    <section class="page subpage" id="activity-detail"><div class="page-title"><h2 id="detailTitle">Activity</h2></div><div class="panel"><div class="detail-symbol">✦</div><p id="detailDescription">A friendly activity to learn and explore.</p><button class="primary full" id="startActivity">Start activity</button><p class="hint" id="activityFeedback"></p></div></section>
+  </main>
 
-      <section id="support" class="page">
-        <div class="page-title"><span>আমরা সাহায্য করতে প্রস্তুত</span><h1>সাপোর্ট</h1></div>
-        <div class="support-card"><div class="support-icon">☏</div><h2>কীভাবে সাহায্য করতে পারি?</h2><p>এই ডেমোতে নিচের ফর্মটি শুধু নমুনা হিসেবে কাজ করে।</p>
-          <label>আপনার বিষয়</label><select id="supportTopic"><option>অ্যাকাউন্ট</option><option>ওয়েবসাইট ব্যবহার</option><option>মতামত</option></select>
-          <label>বার্তা</label><textarea id="supportMessage" placeholder="আপনার বার্তা লিখুন"></textarea>
-          <button class="primary full" onclick="sendSupport()">বার্তা জমা দিন</button>
-        </div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav">
-      <button class="nav-item active" data-page="home" onclick="navigate('home')"><span>⌂</span>হোম</button>
-      <button class="nav-item" data-page="activities" onclick="navigate('activities')"><span>▦</span>কার্যক্রম</button>
-      <button class="nav-item center" data-page="rewards" onclick="navigate('rewards')"><span>✦</span>অর্জন</button>
-      <button class="nav-item" data-page="notices" onclick="navigate('notices')"><span>▤</span>নোটিশ</button>
-      <button class="nav-item" data-page="account" onclick="navigate('account')"><span>◎</span>অ্যাকাউন্ট</button>
-    </nav>
-  </div>
-
-  <div id="toast" class="toast" role="status"></div>
-  <div id="profileModal" class="modal"><div class="modal-box"><button class="close" onclick="closeModal('profileModal')">×</button><h2>প্রোফাইল সম্পাদনা</h2><label>নাম</label><input id="editName" value="Demo User"><label>ইমেইল</label><input id="editEmail" value="demo@example.com"><button class="primary full" onclick="saveProfile()">সংরক্ষণ</button></div></div>
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-page="home"><span>⌂</span>Home</button>
+    <button class="nav-item" data-page="activity"><span>▣</span>Activity</button>
+    <button class="nav-center" data-page="activity"><span>✦</span><small>Explore</small></button>
+    <button class="nav-item" data-page="promotion"><span>♙</span>Agency</button>
+    <button class="nav-item" data-page="account"><span>☻</span>Account</button>
+  </nav>
+  <div id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
 </html>
